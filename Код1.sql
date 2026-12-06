@@ -1,17 +1,7 @@
--- ============================================================
--- Лабораторная работа №1 «Создание таблиц». Вариант 18
--- СУБД: PostgreSQL. База данных: lab8
--- Таблицы: Лаборатории (главная), Расписание (зависимая)
--- ============================================================
-
--- База данных создаётся отдельно (в pgAdmin или командой):
--- CREATE DATABASE lab8;
-
 DROP TABLE IF EXISTS raspisanie;
 DROP TABLE IF EXISTS laboratorii;
 
--- Главная таблица: Лаборатории
--- Первичный ключ с автоинкрементом (SERIAL)
+
 CREATE TABLE laboratorii (
     nomer_laboratorii          SERIAL        PRIMARY KEY,
     nazvanie                   VARCHAR(100)  NOT NULL,
@@ -22,8 +12,7 @@ CREATE TABLE laboratorii (
     nomer_kafedry              INTEGER       NOT NULL
 );
 
--- Зависимая таблица: Расписание
--- Внешний ключ nomer_laboratorii -> laboratorii, с каскадным обновлением и удалением
+
 CREATE TABLE raspisanie (
     nomer_gruppy       VARCHAR(10)   NOT NULL,
     nomer_laboratorii  INTEGER       NOT NULL,
